@@ -4657,6 +4657,30 @@ spec:
                                 type: integer
                             type: object
                           type: array
+                        passwordlessLogin:
+                          description: 'Available since FusionAuth 1.71.0. Note: An
+                            Enterprise plan is required to utilize rate limiting.'
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether captcha configuration is enabled.
+                                  Whether rate limiting is enabled for submitting passwordless one-time codes. This rate limit applies only to applications that use the `FormField` passwordless login strategy. When a user reaches the limit, FusionAuth rejects further codes for that user, including the correct code. Available since FusionAuth 1.71.0.
+                                type: boolean
+                              limit:
+                                description: |-
+                                  The number of new CIMD clients a user can register within the configured time_period_in_seconds duration. When a user exceeds the limit, the login fails, the client is not registered, and FusionAuth writes an Information entry to the Event Log with the user and the client's client_id URL. It also writes an Error entry with the reason code rateLimited. Required when enabled is set to true. Defaults to 5.
+                                  The number of times a user can submit a passwordless one-time code within the configured `time_period_in_seconds` duration. Value must be greater than 0. Required when `enabled` is set to `true`.
+                                format: int64
+                                type: integer
+                              timePeriodInSeconds:
+                                description: |-
+                                  The duration, in seconds, for the number of new CIMD clients a user can register before being rate limited. Required when enabled is set to true. Defaults to 60.
+                                  The duration for the number of times a user can submit a passwordless one-time code before being rate limited. Value must be greater than 0. Required when `enabled` is set to `true`.
+                                format: int64
+                                type: integer
+                            type: object
+                          type: array
                         sendEmailVerification:
                           items:
                             properties:
@@ -5175,6 +5199,14 @@ spec:
                     description: The WebAuthn configuration for this tenant.
                     items:
                       properties:
+                        allowedOrigins:
+                          description: |-
+                            Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, relying_party_id is required.
+                            The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format `android:apk-key-hash:<hash>`, where `<hash>` is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, `relying_party_id` is required. Available since FusionAuth 1.71.0.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         bootstrapWorkflow:
                           description: The Bootstrap Workflow configuration.
                           items:
@@ -9843,6 +9875,30 @@ spec:
                                 type: integer
                             type: object
                           type: array
+                        passwordlessLogin:
+                          description: 'Available since FusionAuth 1.71.0. Note: An
+                            Enterprise plan is required to utilize rate limiting.'
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether captcha configuration is enabled.
+                                  Whether rate limiting is enabled for submitting passwordless one-time codes. This rate limit applies only to applications that use the `FormField` passwordless login strategy. When a user reaches the limit, FusionAuth rejects further codes for that user, including the correct code. Available since FusionAuth 1.71.0.
+                                type: boolean
+                              limit:
+                                description: |-
+                                  The number of new CIMD clients a user can register within the configured time_period_in_seconds duration. When a user exceeds the limit, the login fails, the client is not registered, and FusionAuth writes an Information entry to the Event Log with the user and the client's client_id URL. It also writes an Error entry with the reason code rateLimited. Required when enabled is set to true. Defaults to 5.
+                                  The number of times a user can submit a passwordless one-time code within the configured `time_period_in_seconds` duration. Value must be greater than 0. Required when `enabled` is set to `true`.
+                                format: int64
+                                type: integer
+                              timePeriodInSeconds:
+                                description: |-
+                                  The duration, in seconds, for the number of new CIMD clients a user can register before being rate limited. Required when enabled is set to true. Defaults to 60.
+                                  The duration for the number of times a user can submit a passwordless one-time code before being rate limited. Value must be greater than 0. Required when `enabled` is set to `true`.
+                                format: int64
+                                type: integer
+                            type: object
+                          type: array
                         sendEmailVerification:
                           items:
                             properties:
@@ -10361,6 +10417,14 @@ spec:
                     description: The WebAuthn configuration for this tenant.
                     items:
                       properties:
+                        allowedOrigins:
+                          description: |-
+                            Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, relying_party_id is required.
+                            The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format `android:apk-key-hash:<hash>`, where `<hash>` is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, `relying_party_id` is required. Available since FusionAuth 1.71.0.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         bootstrapWorkflow:
                           description: The Bootstrap Workflow configuration.
                           items:
@@ -11716,6 +11780,30 @@ spec:
                                 type: integer
                             type: object
                           type: array
+                        passwordlessLogin:
+                          description: 'Available since FusionAuth 1.71.0. Note: An
+                            Enterprise plan is required to utilize rate limiting.'
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether captcha configuration is enabled.
+                                  Whether rate limiting is enabled for submitting passwordless one-time codes. This rate limit applies only to applications that use the `FormField` passwordless login strategy. When a user reaches the limit, FusionAuth rejects further codes for that user, including the correct code. Available since FusionAuth 1.71.0.
+                                type: boolean
+                              limit:
+                                description: |-
+                                  The number of new CIMD clients a user can register within the configured time_period_in_seconds duration. When a user exceeds the limit, the login fails, the client is not registered, and FusionAuth writes an Information entry to the Event Log with the user and the client's client_id URL. It also writes an Error entry with the reason code rateLimited. Required when enabled is set to true. Defaults to 5.
+                                  The number of times a user can submit a passwordless one-time code within the configured `time_period_in_seconds` duration. Value must be greater than 0. Required when `enabled` is set to `true`.
+                                format: int64
+                                type: integer
+                              timePeriodInSeconds:
+                                description: |-
+                                  The duration, in seconds, for the number of new CIMD clients a user can register before being rate limited. Required when enabled is set to true. Defaults to 60.
+                                  The duration for the number of times a user can submit a passwordless one-time code before being rate limited. Value must be greater than 0. Required when `enabled` is set to `true`.
+                                format: int64
+                                type: integer
+                            type: object
+                          type: array
                         sendEmailVerification:
                           items:
                             properties:
@@ -12008,6 +12096,14 @@ spec:
                     description: The WebAuthn configuration for this tenant.
                     items:
                       properties:
+                        allowedOrigins:
+                          description: |-
+                            Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, relying_party_id is required.
+                            The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format `android:apk-key-hash:<hash>`, where `<hash>` is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, `relying_party_id` is required. Available since FusionAuth 1.71.0.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         bootstrapWorkflow:
                           description: The Bootstrap Workflow configuration.
                           items:

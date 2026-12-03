@@ -316,6 +316,10 @@ spec:
       - enabled: false
         limit: 5
         timePeriodInSeconds: 60
+      passwordlessLogin:
+      - enabled: false
+        limit: 5
+        timePeriodInSeconds: 60
       sendEmailVerification:
       - enabled: false
         limit: 5

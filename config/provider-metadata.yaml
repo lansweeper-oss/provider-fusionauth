@@ -250,7 +250,7 @@ resources:
             audience: '- (Optional) The audience for the SAML response sent to back to the service provider from FusionAuth. Some service providers require different audience values than the issuer and this configuration option lets you change the audience in the response.'
             authentication_token_configuration_enabled: '- (Optional) Determines if Users can have Authentication Tokens associated with this Application. This feature may not be enabled for the FusionAuth application.'
             authorized_origin_urls: (Optional) An array of URLs that are the authorized origins for FusionAuth OAuth.
-            authorized_redirect_urls: '- (Optional) An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.'
+            authorized_redirect_urls: '- (Optional) An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).'
             authorized_resource_uris: '- (Optional) An array of authorized resource URIs for FusionAuth OAuth.'
             authorized_url_validation_policy: '- (Optional) Determines whether wildcard expressions will be allowed in the authorized_redirect_urls and authorized_origin_urls.'
             base_url: '- (Optional) The base URL of the Application.'
@@ -2336,6 +2336,13 @@ resources:
                           "time_period_in_seconds": 60
                         }
                       ],
+                      "passwordless_login": [
+                        {
+                          "enabled": false,
+                          "limit": 5,
+                          "time_period_in_seconds": 60
+                        }
+                      ],
                       "send_email_verification": [
                         {
                           "enabled": false,
@@ -2415,6 +2422,7 @@ resources:
             allow_email_change_when_gated: '- (Optional) When this value is set to true, the user is allowed to change their email address when they are gated because they haven’t verified their email address.'
             allow_phone_number_change_when_gated: '- (Optional) When this value is set to true, the user is allowed to change their phone number when they are gated because they haven''t verified their phone number. Defaults to false.'
             allowed_issuers: '- (Optional) The issuers whose JWTs the Tenant accepts as subject tokens with the urn:ietf:params:oauth:token-type:jwt subject token type. FusionAuth retrieves each issuer''s signing keys through OpenID Connect discovery. Each value must be an absolute https URL or an http://localhost URL. The value * accepts any issuer, but FusionAuth rejects it when running in production mode. Access tokens sent with the urn:ietf:params:oauth:token-type:access_token subject token type don''t use this list.'
+            allowed_origins: '- (Optional) Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app''s signing certificate. When this value contains one or more origins, relying_party_id is required.'
             authenticator: '- (Optional)'
             authenticator_attachment_preference: '- (Optional) Determines the authenticator attachment requirement for WebAuthn passkey registration when using the bootstrap workflow. The possible values are: Any, CrossPlatform and Platform. Note: A license is required to utilize WebAuthn and an Enterprise plan is required to utilize WebAuthn cross-platform authenticators..'
             authorization_grant_id_time_to_live_in_seconds: '- (Optional) The time in seconds until a OAuth authorization code in no longer valid to be exchanged for an access token. This is essentially the time allowed between the start of an Authorization request during the Authorization code grant and when you request an access token using this authorization code on the Token endpoint. Defaults to 30.'
@@ -2530,6 +2538,7 @@ resources:
             password_update_template_id: '- (Optional) The Id of the Message Template used to send a message to a user when their password has been updated.'
             password_validation_rules: '- (Optional)'
             passwordless_email_template_id: '- (Optional) The Id of the Passwordless Email Template.'
+            passwordless_login: '- (Optional) Available since FusionAuth 1.71.0. Note: An Enterprise plan is required to utilize rate limiting.'
             passwordless_login_generator: '- (Optional)'
             passwordless_login_one_time_code_generator: '- (Optional)'
             passwordless_login_time_to_live_in_seconds: '- (Optional) The time in seconds until a passwordless code is no longer valid and cannot be used by the Passwordless API. Value must be greater than 0. Defaults to 180.'
