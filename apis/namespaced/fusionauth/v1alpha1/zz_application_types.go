@@ -1676,8 +1676,8 @@ type OauthConfigurationInitParameters struct {
 	// +listType=set
 	AuthorizedOriginUrls []*string `json:"authorizedOriginUrls,omitempty" tf:"authorized_origin_urls,omitempty"`
 
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (`#`).
 	AuthorizedRedirectUrls []*string `json:"authorizedRedirectUrls,omitempty" tf:"authorized_redirect_urls,omitempty"`
 
 	// An array of authorized resource URIs for FusionAuth OAuth.
@@ -1764,8 +1764,8 @@ type OauthConfigurationObservation struct {
 	// +listType=set
 	AuthorizedOriginUrls []*string `json:"authorizedOriginUrls,omitempty" tf:"authorized_origin_urls,omitempty"`
 
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (`#`).
 	AuthorizedRedirectUrls []*string `json:"authorizedRedirectUrls,omitempty" tf:"authorized_redirect_urls,omitempty"`
 
 	// An array of authorized resource URIs for FusionAuth OAuth.
@@ -1849,8 +1849,8 @@ type OauthConfigurationParameters struct {
 	// +listType=set
 	AuthorizedOriginUrls []*string `json:"authorizedOriginUrls,omitempty" tf:"authorized_origin_urls,omitempty"`
 
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (`#`).
 	// +kubebuilder:validation:Optional
 	AuthorizedRedirectUrls []*string `json:"authorizedRedirectUrls,omitempty" tf:"authorized_redirect_urls,omitempty"`
 
@@ -2745,7 +2745,7 @@ type Samlv2ConfigurationInitParameters struct {
 	// The audience for the SAML response sent to back to the service provider from FusionAuth. Some service providers require different audience values than the issuer and this configuration option lets you change the audience in the response.
 	Audience *string `json:"audience,omitempty" tf:"audience"`
 
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
 	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
 	AuthorizedRedirectUrls []*string `json:"authorizedRedirectUrls,omitempty" tf:"authorized_redirect_urls"`
 
@@ -2807,7 +2807,7 @@ type Samlv2ConfigurationObservation struct {
 	// The audience for the SAML response sent to back to the service provider from FusionAuth. Some service providers require different audience values than the issuer and this configuration option lets you change the audience in the response.
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
 	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
 	AuthorizedRedirectUrls []*string `json:"authorizedRedirectUrls,omitempty" tf:"authorized_redirect_urls,omitempty"`
 
@@ -2872,7 +2872,7 @@ type Samlv2ConfigurationParameters struct {
 	// +kubebuilder:validation:Optional
 	Audience *string `json:"audience,omitempty" tf:"audience"`
 
-	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
 	// An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
 	// +kubebuilder:validation:Optional
 	AuthorizedRedirectUrls []*string `json:"authorizedRedirectUrls" tf:"authorized_redirect_urls"`

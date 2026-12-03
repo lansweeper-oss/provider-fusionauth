@@ -1036,7 +1036,7 @@ spec:
                           x-kubernetes-list-type: set
                         authorizedRedirectUrls:
                           description: |-
-                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (`#`).
                           items:
                             type: string
                           type: array
@@ -2687,6 +2687,7 @@ spec:
                           type: string
                         authorizedRedirectUrls:
                           description: |-
+                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
                             An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
                           items:
                             type: string
@@ -4122,7 +4123,7 @@ spec:
                           x-kubernetes-list-type: set
                         authorizedRedirectUrls:
                           description: |-
-                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (`#`).
                           items:
                             type: string
                           type: array
@@ -5773,6 +5774,7 @@ spec:
                           type: string
                         authorizedRedirectUrls:
                           description: |-
+                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
                             An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
                           items:
                             type: string
@@ -6605,7 +6607,7 @@ spec:
                           x-kubernetes-list-type: set
                         authorizedRedirectUrls:
                           description: |-
-                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
+                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (`#`).
                           items:
                             type: string
                           type: array
@@ -7012,6 +7014,7 @@ spec:
                           type: string
                         authorizedRedirectUrls:
                           description: |-
+                            An array of URLs that are the authorized redirect URLs for FusionAuth OAuth. FusionAuth 1.71.0 and above reject a URL that contains a fragment (#).
                             An array of URLs that are the authorized redirect URLs for FusionAuth OAuth.
                           items:
                             type: string

@@ -1336,6 +1336,36 @@ type PasswordlessLoginGeneratorParameters struct {
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
+type PasswordlessLoginInitParameters struct {
+
+	// Whether captcha configuration is enabled.
+	// Whether rate limiting is enabled for submitting passwordless one-time codes. This rate limit applies only to applications that use the `FormField` passwordless login strategy. When a user reaches the limit, FusionAuth rejects further codes for that user, including the correct code. Available since FusionAuth 1.71.0.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// The number of new CIMD clients a user can register within the configured time_period_in_seconds duration. When a user exceeds the limit, the login fails, the client is not registered, and FusionAuth writes an Information entry to the Event Log with the user and the client's client_id URL. It also writes an Error entry with the reason code rateLimited. Required when enabled is set to true. Defaults to 5.
+	// The number of times a user can submit a passwordless one-time code within the configured `time_period_in_seconds` duration. Value must be greater than 0. Required when `enabled` is set to `true`.
+	Limit *int64 `json:"limit,omitempty" tf:"limit,omitempty"`
+
+	// The duration, in seconds, for the number of new CIMD clients a user can register before being rate limited. Required when enabled is set to true. Defaults to 60.
+	// The duration for the number of times a user can submit a passwordless one-time code before being rate limited. Value must be greater than 0. Required when `enabled` is set to `true`.
+	TimePeriodInSeconds *int64 `json:"timePeriodInSeconds,omitempty" tf:"time_period_in_seconds,omitempty"`
+}
+
+type PasswordlessLoginObservation struct {
+
+	// Whether captcha configuration is enabled.
+	// Whether rate limiting is enabled for submitting passwordless one-time codes. This rate limit applies only to applications that use the `FormField` passwordless login strategy. When a user reaches the limit, FusionAuth rejects further codes for that user, including the correct code. Available since FusionAuth 1.71.0.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// The number of new CIMD clients a user can register within the configured time_period_in_seconds duration. When a user exceeds the limit, the login fails, the client is not registered, and FusionAuth writes an Information entry to the Event Log with the user and the client's client_id URL. It also writes an Error entry with the reason code rateLimited. Required when enabled is set to true. Defaults to 5.
+	// The number of times a user can submit a passwordless one-time code within the configured `time_period_in_seconds` duration. Value must be greater than 0. Required when `enabled` is set to `true`.
+	Limit *int64 `json:"limit,omitempty" tf:"limit,omitempty"`
+
+	// The duration, in seconds, for the number of new CIMD clients a user can register before being rate limited. Required when enabled is set to true. Defaults to 60.
+	// The duration for the number of times a user can submit a passwordless one-time code before being rate limited. Value must be greater than 0. Required when `enabled` is set to `true`.
+	TimePeriodInSeconds *int64 `json:"timePeriodInSeconds,omitempty" tf:"time_period_in_seconds,omitempty"`
+}
+
 type PasswordlessLoginOneTimeCodeGeneratorInitParameters struct {
 
 	// The length of the secure generator used for generating the change password Id. Defaults to 32.
@@ -1369,6 +1399,24 @@ type PasswordlessLoginOneTimeCodeGeneratorParameters struct {
 	// The type of the secure generator used for generating the passwordless one-time code login.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type PasswordlessLoginParameters struct {
+
+	// Whether captcha configuration is enabled.
+	// Whether rate limiting is enabled for submitting passwordless one-time codes. This rate limit applies only to applications that use the `FormField` passwordless login strategy. When a user reaches the limit, FusionAuth rejects further codes for that user, including the correct code. Available since FusionAuth 1.71.0.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// The number of new CIMD clients a user can register within the configured time_period_in_seconds duration. When a user exceeds the limit, the login fails, the client is not registered, and FusionAuth writes an Information entry to the Event Log with the user and the client's client_id URL. It also writes an Error entry with the reason code rateLimited. Required when enabled is set to true. Defaults to 5.
+	// The number of times a user can submit a passwordless one-time code within the configured `time_period_in_seconds` duration. Value must be greater than 0. Required when `enabled` is set to `true`.
+	// +kubebuilder:validation:Optional
+	Limit *int64 `json:"limit,omitempty" tf:"limit,omitempty"`
+
+	// The duration, in seconds, for the number of new CIMD clients a user can register before being rate limited. Required when enabled is set to true. Defaults to 60.
+	// The duration for the number of times a user can submit a passwordless one-time code before being rate limited. Value must be greater than 0. Required when `enabled` is set to `true`.
+	// +kubebuilder:validation:Optional
+	TimePeriodInSeconds *int64 `json:"timePeriodInSeconds,omitempty" tf:"time_period_in_seconds,omitempty"`
 }
 
 type PhoneConfigurationUnverifiedInitParameters struct {
@@ -1485,6 +1533,9 @@ type RateLimitConfigurationInitParameters struct {
 
 	ForgotPassword []ForgotPasswordInitParameters `json:"forgotPassword,omitempty" tf:"forgot_password,omitempty"`
 
+	// Available since FusionAuth 1.71.0. Note: An Enterprise plan is required to utilize rate limiting.
+	PasswordlessLogin []PasswordlessLoginInitParameters `json:"passwordlessLogin,omitempty" tf:"passwordless_login,omitempty"`
+
 	SendEmailVerification []SendEmailVerificationInitParameters `json:"sendEmailVerification,omitempty" tf:"send_email_verification,omitempty"`
 
 	SendPasswordless []SendPasswordlessInitParameters `json:"sendPasswordless,omitempty" tf:"send_passwordless,omitempty"`
@@ -1506,6 +1557,9 @@ type RateLimitConfigurationObservation struct {
 	FailedLogin []FailedLoginObservation `json:"failedLogin,omitempty" tf:"failed_login,omitempty"`
 
 	ForgotPassword []ForgotPasswordObservation `json:"forgotPassword,omitempty" tf:"forgot_password,omitempty"`
+
+	// Available since FusionAuth 1.71.0. Note: An Enterprise plan is required to utilize rate limiting.
+	PasswordlessLogin []PasswordlessLoginObservation `json:"passwordlessLogin,omitempty" tf:"passwordless_login,omitempty"`
 
 	SendEmailVerification []SendEmailVerificationObservation `json:"sendEmailVerification,omitempty" tf:"send_email_verification,omitempty"`
 
@@ -1531,6 +1585,10 @@ type RateLimitConfigurationParameters struct {
 
 	// +kubebuilder:validation:Optional
 	ForgotPassword []ForgotPasswordParameters `json:"forgotPassword,omitempty" tf:"forgot_password,omitempty"`
+
+	// Available since FusionAuth 1.71.0. Note: An Enterprise plan is required to utilize rate limiting.
+	// +kubebuilder:validation:Optional
+	PasswordlessLogin []PasswordlessLoginParameters `json:"passwordlessLogin,omitempty" tf:"passwordless_login,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	SendEmailVerification []SendEmailVerificationParameters `json:"sendEmailVerification,omitempty" tf:"send_email_verification,omitempty"`
@@ -4821,6 +4879,11 @@ type TenantRegistrationConfigurationParameters struct {
 
 type TenantWebauthnConfigurationInitParameters struct {
 
+	// Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, relying_party_id is required.
+	// The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format `android:apk-key-hash:<hash>`, where `<hash>` is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, `relying_party_id` is required. Available since FusionAuth 1.71.0.
+	// +listType=set
+	AllowedOrigins []*string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
+
 	// The Bootstrap Workflow configuration.
 	BootstrapWorkflow []BootstrapWorkflowInitParameters `json:"bootstrapWorkflow,omitempty" tf:"bootstrap_workflow,omitempty"`
 
@@ -4846,6 +4909,11 @@ type TenantWebauthnConfigurationInitParameters struct {
 
 type TenantWebauthnConfigurationObservation struct {
 
+	// Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, relying_party_id is required.
+	// The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format `android:apk-key-hash:<hash>`, where `<hash>` is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, `relying_party_id` is required. Available since FusionAuth 1.71.0.
+	// +listType=set
+	AllowedOrigins []*string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
+
 	// The Bootstrap Workflow configuration.
 	BootstrapWorkflow []BootstrapWorkflowObservation `json:"bootstrapWorkflow,omitempty" tf:"bootstrap_workflow,omitempty"`
 
@@ -4870,6 +4938,12 @@ type TenantWebauthnConfigurationObservation struct {
 }
 
 type TenantWebauthnConfigurationParameters struct {
+
+	// Available since FusionAuth 1.71.0. The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format android:apk-key-hash:<hash>, where <hash> is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, relying_party_id is required.
+	// The allowed origins for native Android apps that use the Android Credential Manager API to perform WebAuthn ceremonies. Each value must use the format `android:apk-key-hash:<hash>`, where `<hash>` is the base64url-encoded SHA-256 fingerprint of the app's signing certificate. When this value contains one or more origins, `relying_party_id` is required. Available since FusionAuth 1.71.0.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	AllowedOrigins []*string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
 	// The Bootstrap Workflow configuration.
 	// +kubebuilder:validation:Optional
