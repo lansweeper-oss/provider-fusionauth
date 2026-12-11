@@ -6,7 +6,7 @@ tool golang.org/x/tools/cmd/goimports
 
 require (
 	dario.cat/mergo v1.0.2
-	github.com/FusionAuth/go-client v1.71.0
+	github.com/FusionAuth/go-client v1.72.0
 	github.com/FusionAuth/terraform-provider-fusionauth v1.3.10
 	github.com/alecthomas/kong v1.17.0
 	github.com/crossplane/crossplane-runtime/v2 v2.5.0
